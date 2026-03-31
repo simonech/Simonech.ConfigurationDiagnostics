@@ -75,6 +75,26 @@ Available profiles:
 - `full-diagnostics`: host + app, all defaults
 - `app-only`: `App:*` keys with custom provider naming
 
+In order to show also additional appsettings (the `Development` environment) an env-var override and the cmd line override, try this command.
+
+```bash
+dotnet run  DOTNET_ENVIRONMENT=Development App__EnvironmentLabel=env dotnet run -- "App:EnvironmentLabel=cmdline"
+```
+
+### Sample output
+
+For each value it shows:
+
+```bash
+=== App:EnvironmentLabel ===
+  OptionsDefault                                               -> DefaultEnv
+  JsonConfigurationProvider (appsettings.json)                 -> Base
+  JsonConfigurationProvider (appsettings.Development.json)     -> Development
+  EnvironmentVariablesConfigurationProvider                    -> env
+  CommandLineConfigurationProvider                             -> cmdline
+  FINAL VALUE: cmdline  (from CommandLineConfigurationProvider)
+```
+
 ## ASP.NET Example
 
 Run the web sample:
@@ -91,6 +111,8 @@ Then open the root page and optionally pass a profile via query string:
 - `/?profile=app-only`
 
 The page groups diagnostics by key, shows a top final-value row, and lists provider steps below it.
+
+![Sample Site](assets/output-sample.png)
 
 ## GitHub Actions
 
