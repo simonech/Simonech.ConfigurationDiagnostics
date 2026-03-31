@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore ConfigurationDiagnostics.sln
+
+      - name: Build
+        run: dotnet build ConfigurationDiagnostics.sln --configuration Release --no-restore
+
+      - name: Run example smoke check
+        run: dotnet run --project ConfigurationDiagnostics.Example.Console/ConfigurationDiagnostics.Example.Console.csproj -- --profile=app-focused

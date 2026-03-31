@@ -1,0 +1,72 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Configuration Diagnostics";
+}
+
+<div class="container py-4">
+    <h1 class="display-6">Configuration Diagnostics (ASP.NET Sample)</h1>
+    <p class="text-muted mb-1">Profile: @Model.EffectiveProfile</p>
+    <p class="mb-4">Loaded AppOptions: Name=@Model.LoadedAppOptions.Name, EnvironmentLabel=@Model.LoadedAppOptions.EnvironmentLabel</p>
+
+    <h2 class="h5">Profile Selector</h2>
+    <form method="get" class="mb-4 p-3 border rounded">
+        @foreach (var profile in Model.ProfileOptions)
+        {
+            var inputId = $"profile-{profile.Key}";
+            <div class="form-check mb-2">
+                <input class="form-check-input"
+                       type="radio"
+                       id="@inputId"
+                       name="Profile"
+                       value="@profile.Key"
+                       checked="@(string.Equals(Model.EffectiveProfile, profile.Key, StringComparison.OrdinalIgnoreCase))" />
+                <label class="form-check-label" for="@inputId">
+                    <strong>@profile.DisplayName</strong>
+                    <div class="text-muted small">@profile.Description</div>
+                </label>
+            </div>
+        }
+        <button type="submit" class="btn btn-primary btn-sm">Apply profile</button>
+    </form>
+
+    <h2 class="h5">Providers</h2>
+    <ul>
+        @foreach (var provider in Model.ProviderNames)
+        {
+            <li>@provider</li>
+        }
+    </ul>
+
+    <h2 class="h5 mt-4">Entries</h2>
+    <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Provider</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            @foreach (var group in Model.Groups)
+            {
+                <tbody>
+                    <tr class="table-primary">
+                        <td colspan="3">
+                            <strong><code>@group.Key</code> = @group.FinalValue</strong>
+                            <div class="text-muted small">FINAL VALUE from @group.FinalProvider</div>
+                        </td>
+                    </tr>
+                    @foreach (var step in group.Steps)
+                    {
+                        <tr>
+                            <td>@step.Order</td>
+                            <td>@step.Provider</td>
+                            <td>@step.Value</td>
+                        </tr>
+                    }
+                </tbody>
+            }
+        </table>
+    </div>
+</div>

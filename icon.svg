@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a3461"/>
+      <stop offset="100%" stop-color="#0a1628"/>
+    </linearGradient>
+    <linearGradient id="l1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1565c0"/>
+      <stop offset="100%" stop-color="#1976d2"/>
+    </linearGradient>
+    <linearGradient id="l2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0288d1"/>
+      <stop offset="100%" stop-color="#0097a7"/>
+    </linearGradient>
+    <linearGradient id="l3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00acc1"/>
+      <stop offset="100%" stop-color="#00bcd4"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00bcd4"/>
+      <stop offset="100%" stop-color="#0097a7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="22" fill="url(#bg)"/>
+
+  <!-- Provider layer 3 – bottom, dimmed -->
+  <rect x="14" y="78" width="64" height="14" rx="5" fill="url(#l1)" opacity="0.45"/>
+  <rect x="20" y="83" width="18" height="4" rx="2" fill="rgba(255,255,255,0.28)"/>
+  <rect x="42" y="83" width="28" height="4" rx="2" fill="rgba(255,255,255,0.18)"/>
+
+  <!-- Provider layer 2 – middle -->
+  <rect x="14" y="60" width="64" height="14" rx="5" fill="url(#l2)" opacity="0.72"/>
+  <rect x="20" y="65" width="14" height="4" rx="2" fill="rgba(255,255,255,0.38)"/>
+  <rect x="38" y="65" width="32" height="4" rx="2" fill="rgba(255,255,255,0.28)"/>
+
+  <!-- Provider layer 1 – top, active -->
+  <rect x="14" y="42" width="64" height="14" rx="5" fill="url(#l3)"/>
+  <rect x="20" y="47" width="12" height="4" rx="2" fill="rgba(0,20,50,0.55)"/>
+  <rect x="36" y="47" width="36" height="4" rx="2" fill="rgba(0,20,50,0.40)"/>
+
+  <!-- Magnifying glass ring -->
+  <circle cx="84" cy="52" r="23" fill="rgba(0,188,212,0.10)" stroke="#29d8f0" stroke-width="5"/>
+
+  <!-- Magnifying glass handle -->
+  <line x1="100" y1="68" x2="116" y2="84" stroke="url(#handle)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Checkmark inside lens -->
+  <polyline points="73,52 80,59 95,43"
+    fill="none" stroke="#64ffda" stroke-width="4"
+    stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
